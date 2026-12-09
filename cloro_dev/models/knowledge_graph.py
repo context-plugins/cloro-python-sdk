@@ -1,0 +1,151 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .admission import Admission, AdmissionDict
+from .artwork import Artwork, ArtworkDict
+from .attribute1 import Attribute1, Attribute1Dict
+from .contact import Contact, ContactDict
+from .hotel_option import HotelOption, HotelOptionDict
+from .listen_on import ListenOn, ListenOnDict
+from .merchant_video import MerchantVideo, MerchantVideoDict
+from .notable_alumnus import NotableAlumnus, NotableAlumnusDict
+from .people_also_search_for import PeopleAlsoSearchFor, PeopleAlsoSearchForDict
+from .profile import Profile, ProfileDict
+from .rating import Rating, RatingDict
+from .rating_knowledge_graph import RatingKnowledgeGraph, RatingKnowledgeGraphDict
+from .social_post import SocialPost, SocialPostDict
+from .source_knowledge_graph import SourceKnowledgeGraph, SourceKnowledgeGraphDict
+from .stats_card_knowledge_graph import StatsCardKnowledgeGraph, StatsCardKnowledgeGraphDict
+from .streaming_option import StreamingOption, StreamingOptionDict
+from .things_to_know import ThingsToKnow, ThingsToKnowDict
+from .trending_product import TrendingProduct, TrendingProductDict
+from .weather_knowledge_graph import WeatherKnowledgeGraph, WeatherKnowledgeGraphDict
+from .web_rating import WebRating, WebRatingDict
+
+
+class KnowledgeGraph(SdkBaseModel):
+    """Google's Knowledge Graph panel for the queried entity. Omitted from ``result`` when no Knowledge Graph panel
+    appears on the SERP — treat it as optional rather than expecting null."""
+
+    title: Optional[str] = UNSET
+    """Entity name as shown in the panel header"""
+
+    type_: Optional[str] = Field(default=UNSET, alias="type")
+    """Entity category label as rendered by Google (e.g. "American rapper", "French museum"). Free-form string, not an
+    enum."""
+
+    kgmid: Optional[str] = UNSET
+    """Google Knowledge Graph ID for the entity"""
+
+    description: Optional[str] = UNSET
+    """Short description of the entity (may be sourced from Wikipedia or Google's own knowledge base)"""
+
+    image_url: Optional[str] = Field(default=UNSET, alias="imageUrl")
+    """URL of the entity's image as served by Google"""
+
+    website: Optional[str] = UNSET
+    """Official website URL for the entity"""
+
+    menu: Optional[str] = UNSET
+    """Menu URL — present for restaurants and food businesses"""
+
+    trailer: Optional[str] = UNSET
+    """Trailer URL — present for films and TV shows"""
+
+    source: Optional[SourceKnowledgeGraph] = UNSET
+    attributes: Optional[list[Attribute1]] = UNSET
+    """Factual key-value pairs extracted from the panel (e.g. born, genre, label). Keys are free-form strings as
+    rendered by Google."""
+
+    profiles: Optional[list[Profile]] = UNSET
+    """Social media and external profile links for the entity"""
+
+    people_also_search_for: Optional[list[PeopleAlsoSearchFor]] = Field(default=UNSET, alias="peopleAlsoSearchFor")
+    """Related entities that users also search for"""
+
+    things_to_know: Optional[list[ThingsToKnow]] = Field(default=UNSET, alias="thingsToKnow")
+    """"Things to know" topic clusters extracted from the panel"""
+
+    ratings: Optional[list[Rating]] = UNSET
+    """Review platform ratings (e.g. Rotten Tomatoes, IMDb) — present for films and TV shows"""
+
+    streaming_options: Optional[list[StreamingOption]] = Field(default=UNSET, alias="streamingOptions")
+    """Streaming platform links for films and TV shows"""
+
+    web_ratings: Optional[list[WebRating]] = Field(default=UNSET, alias="webRatings")
+    """Web ratings from review platforms — present for local businesses (e.g. Google, Tripadvisor, Yelp)"""
+
+    stats_card: Optional[StatsCardKnowledgeGraph] = Field(default=UNSET, alias="statsCard")
+    social_posts: Optional[list[SocialPost]] = Field(default=UNSET, alias="socialPosts")
+    """Recent social media posts from the entity's official accounts"""
+
+    notable_alumni: Optional[list[NotableAlumnus]] = Field(default=UNSET, alias="notableAlumni")
+    """Notable alumni — present for universities and educational institutions"""
+
+    contact: Optional[list[Contact]] = UNSET
+    """Contact and ordering links — present for local businesses"""
+
+    weather: Optional[WeatherKnowledgeGraph] = UNSET
+    rating: Optional[RatingKnowledgeGraph] = UNSET
+    admission: Optional[list[Admission]] = UNSET
+    """Admission options — present for museums, parks, and ticketed venues"""
+
+    artworks: Optional[list[Artwork]] = UNSET
+    """Notable artworks — present for artists and art institutions"""
+
+    has3d_model: Optional[bool] = Field(default=UNSET, alias="has3dModel")
+    """True when Google surfaces a 3D model viewer for the entity"""
+
+    hotel_options: Optional[list[HotelOption]] = Field(default=UNSET, alias="hotelOptions")
+    """Hotel booking options — present for hotel entities"""
+
+    trending_products: Optional[list[TrendingProduct]] = Field(default=UNSET, alias="trendingProducts")
+    """Trending products — present for retail brands"""
+
+    merchant_videos: Optional[list[MerchantVideo]] = Field(default=UNSET, alias="merchantVideos")
+    """Merchant or brand video content — present for retail businesses"""
+
+    listen_on: Optional[list[ListenOn]] = Field(default=UNSET, alias="listenOn")
+    """Music streaming platform links — present for musicians and musical acts"""
+
+    redirect_link: Optional[str] = Field(default=UNSET, alias="redirectLink")
+    """Google's ``/goto`` redirect for this link, in the absolute form ``POST /v1/monitor/google/goto`` accepts. Present
+    only when Google served the link as a redirect. The sibling link field holds the destination cloro resolved it to,
+    or is empty, missing or a ``google.com/goto`` URL when the link is not resolved yet. In that case, resolve this
+    value with ``POST /v1/monitor/google/goto``."""
+
+
+class KnowledgeGraphDict(TypedDict):
+    title: NotRequired[str]
+    type_: NotRequired[str]
+    kgmid: NotRequired[str]
+    description: NotRequired[str]
+    image_url: NotRequired[str]
+    website: NotRequired[str]
+    menu: NotRequired[str]
+    trailer: NotRequired[str]
+    source: NotRequired[SourceKnowledgeGraphDict]
+    attributes: NotRequired[list[Attribute1Dict]]
+    profiles: NotRequired[list[ProfileDict]]
+    people_also_search_for: NotRequired[list[PeopleAlsoSearchForDict]]
+    things_to_know: NotRequired[list[ThingsToKnowDict]]
+    ratings: NotRequired[list[RatingDict]]
+    streaming_options: NotRequired[list[StreamingOptionDict]]
+    web_ratings: NotRequired[list[WebRatingDict]]
+    stats_card: NotRequired[StatsCardKnowledgeGraphDict]
+    social_posts: NotRequired[list[SocialPostDict]]
+    notable_alumni: NotRequired[list[NotableAlumnusDict]]
+    contact: NotRequired[list[ContactDict]]
+    weather: NotRequired[WeatherKnowledgeGraphDict]
+    rating: NotRequired[RatingKnowledgeGraphDict]
+    admission: NotRequired[list[AdmissionDict]]
+    artworks: NotRequired[list[ArtworkDict]]
+    has3d_model: NotRequired[bool]
+    hotel_options: NotRequired[list[HotelOptionDict]]
+    trending_products: NotRequired[list[TrendingProductDict]]
+    merchant_videos: NotRequired[list[MerchantVideoDict]]
+    listen_on: NotRequired[list[ListenOnDict]]
+    redirect_link: NotRequired[str]

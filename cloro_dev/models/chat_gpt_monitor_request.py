@@ -1,0 +1,43 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .enums.country_code1 import CountryCode1OrStr
+from .enums.state_parameter import StateParameterOrStr
+from .include_chat_gpt_monitor_request import IncludeChatGptMonitorRequest, IncludeChatGptMonitorRequestDict
+from .unions.prompt import Prompt, PromptDict
+
+
+class ChatGptMonitorRequest(SdkBaseModel):
+    prompt: Prompt
+    """The prompt to send to ChatGPT, or an array of up to 5 prompts for a multi-turn conversation. With an array,
+    ChatGPT answers the prompts in order, in the same conversation, and ``result`` is an array with one response for
+    each prompt. Each prompt after the first costs +1 credit (`pricing
+    </guides/providers#chatgpt-additional-features>`__)."""
+
+    country: CountryCode1OrStr
+    include: Optional[IncludeChatGptMonitorRequest] = UNSET
+    legacy: bool = False
+    """Serve ChatGPT's legacy desktop interface instead of the default mobile-web one. The legacy interface streams the
+    answer as an event stream, so ``result.model``, ``result.searchQueries`` and ``result.mapSearchQueries`` are
+    populated. ChatGPT shows ads far more often on this interface. Best-effort and temporary: OpenAI controls which
+    interface it serves and can retire the legacy one at any time, so a request can still come back in the mobile-web
+    shape. Handle both. Defaults to false."""
+
+    disable_web_search: bool = Field(default=False, alias="disableWebSearch")
+    """Do not force ChatGPT's web search. cloro returns the answer ChatGPT gives on its own, which uses web search only
+    when ChatGPT decides to, so ``result.sources``, ``result.citationPills`` and ``result.searchQueries`` are often
+    empty. Defaults to false: web search is forced on every request."""
+
+    state: Optional[StateParameterOrStr] = UNSET
+
+
+class ChatGptMonitorRequestDict(TypedDict):
+    prompt: PromptDict
+    country: CountryCode1OrStr
+    include: NotRequired[IncludeChatGptMonitorRequestDict]
+    legacy: NotRequired[bool]
+    disable_web_search: NotRequired[bool]
+    state: NotRequired[StateParameterOrStr]
