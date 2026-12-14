@@ -2,11 +2,11 @@
 
 **Parsed** endpoints return the typed payload and raise `ApiError` on a documented non-2xx. For the raw endpoints, see [Raw API Reference](raw-api-reference.md).
 
-> Source: [CloroDevClient](cloro_dev/client.py)
+> Source: [CloroClient](cloro/client.py)
 
 ## AsyncApi2
 
-> Source: [AsyncApi2](cloro_dev/apis/async_api2.py)
+> Source: [AsyncApi2](cloro/apis/async_api2.py)
 
 <details>
 <summary><code>def clear_async_queue(*, request_options: RequestOptionsOrDict | None = None) -> ClearQueueResponse</code></summary>
@@ -59,7 +59,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -69,18 +69,18 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ClearQueueResponse](cloro_dev/models/clear_queue_response.py)</code> -- Queue cleared. Returns the number of queued tasks that were removed.
+**OnSuccess**: <code>[ClearQueueResponse](cloro/models/clear_queue_response.py)</code> -- Queue cleared. Returns the number of queued tasks that were removed.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[ClearAsyncQueueErrorBody](cloro_dev/errors/clear_async_queue_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[ClearAsyncQueueErrorBody](cloro/errors/clear_async_queue_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 429 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 500 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 401 | <code>[AuthenticationError](cloro/models/authentication_error.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -121,7 +121,7 @@ try:
             payload={"prompt": "What is the weather in New York?", "country": "US"},
             priority=5,
             idempotency_key="your-custom-identifier-123",
-            webhook=WebhookBatchTaskRequest(url="https://your-app.com/webhook-handler"),
+            webhook=Webhook(url="https://your-app.com/webhook-handler"),
         ),
     )
     # TODO: Handle 'response' of type AsyncTaskCreateResponse
@@ -139,7 +139,7 @@ try:
             payload={"prompt": "What is the weather in New York?", "country": "US"},
             priority=5,
             idempotency_key="your-custom-identifier-123",
-            webhook=WebhookBatchTaskRequest(url="https://your-app.com/webhook-handler"),
+            webhook=Webhook(url="https://your-app.com/webhook-handler"),
         ),
     )
     # TODO: Handle 'response' of type AsyncTaskCreateResponse
@@ -157,8 +157,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[BatchTaskRequest](cloro_dev/models/batch_task_request.py) \| [BatchTaskRequestDict](cloro_dev/models/batch_task_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[BatchTaskRequest](cloro/models/batch_task_request.py) \| [BatchTaskRequestDict](cloro/models/batch_task_request.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -168,21 +168,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AsyncTaskCreateResponse](cloro_dev/models/async_task_create_response.py)</code> -- Task created successfully. Returns task ID and initial status.
+**OnSuccess**: <code>[AsyncTaskCreateResponse](cloro/models/async_task_create_response.py)</code> -- Task created successfully. Returns task ID and initial status.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[CreateAsyncTaskErrorBody](cloro_dev/errors/create_async_task_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[CreateAsyncTaskErrorBody](cloro/errors/create_async_task_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ValidationError](cloro_dev/models/validation_error.py)</code> |
-| 401 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 403 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 409 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| 429 | <code>[QueueLimitError](cloro_dev/models/queue_limit_error.py)</code> |
-| 500 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationError](cloro/models/validation_error.py)</code> |
+| 401 | <code>[AuthenticationError](cloro/models/authentication_error.py)</code> |
+| 403 | <code>[ForbiddenError](cloro/models/forbidden_error.py)</code> |
+| 409 | <code>[IdempotencyConflictError](cloro/models/idempotency_conflict_error.py)</code> |
+| 429 | <code>[QueueLimitError](cloro/models/queue_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -224,13 +224,13 @@ try:
                 payload={"prompt": "What do you know about Acme Corp?", "country": "US"},
                 priority=5,
                 idempotency_key="batch-chatgpt-001",
-                webhook=WebhookBatchTaskRequest(url="https://your-app.com/webhook-handler"),
+                webhook=Webhook(url="https://your-app.com/webhook-handler"),
             ),
             BatchTaskRequest(
-                task_type=TaskType.AIMODE,
+                task_type=TaskType.PERPLEXITY,
                 payload={"prompt": "Latest news about Acme Corp", "country": "US"},
                 priority=3,
-                idempotency_key="batch-aimode-001",
+                idempotency_key="batch-perplexity-001",
             ),
         ],
     )
@@ -250,13 +250,13 @@ try:
                 payload={"prompt": "What do you know about Acme Corp?", "country": "US"},
                 priority=5,
                 idempotency_key="batch-chatgpt-001",
-                webhook=WebhookBatchTaskRequest(url="https://your-app.com/webhook-handler"),
+                webhook=Webhook(url="https://your-app.com/webhook-handler"),
             ),
             BatchTaskRequest(
-                task_type=TaskType.AIMODE,
+                task_type=TaskType.PERPLEXITY,
                 payload={"prompt": "Latest news about Acme Corp", "country": "US"},
                 priority=3,
-                idempotency_key="batch-aimode-001",
+                idempotency_key="batch-perplexity-001",
             ),
         ],
     )
@@ -275,8 +275,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>list&#91;[BatchTaskRequest](cloro_dev/models/batch_task_request.py) \| [BatchTaskRequestDict](cloro_dev/models/batch_task_request.py)&#93;</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>list&#91;[BatchTaskRequest](cloro/models/batch_task_request.py) \| [BatchTaskRequestDict](cloro/models/batch_task_request.py)&#93;</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -286,19 +286,19 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BatchTaskResponse](cloro_dev/models/batch_task_response.py)</code> -- Batch processed. Check the summary and individual results for per-task success or failure.
+**OnSuccess**: <code>[BatchTaskResponse](cloro/models/batch_task_response.py)</code> -- Batch processed. Check the summary and individual results for per-task success or failure.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[CreateBatchAsyncTasksErrorBody](cloro_dev/errors/create_batch_async_tasks_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[CreateBatchAsyncTasksErrorBody](cloro/errors/create_batch_async_tasks_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ValidationError](cloro_dev/models/validation_error.py)</code> |
-| 401 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 429 | <code>[QueueLimitError](cloro_dev/models/queue_limit_error.py)</code> |
-| 500 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationError](cloro/models/validation_error.py)</code> |
+| 401 | <code>[AuthenticationError](cloro/models/authentication_error.py)</code> |
+| 429 | <code>[QueueLimitError](cloro/models/queue_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -359,7 +359,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -369,18 +369,18 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AsyncStatusResponse](cloro_dev/models/async_status_response.py)</code> -- Successful response with queue metrics.
+**OnSuccess**: <code>[AsyncStatusResponse](cloro/models/async_status_response.py)</code> -- Successful response with queue metrics.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetAsyncStatusErrorBody](cloro_dev/errors/get_async_status_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetAsyncStatusErrorBody](cloro/errors/get_async_status_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 429 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 500 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 401 | <code>[AuthenticationError](cloro/models/authentication_error.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -442,7 +442,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>task_id</code> | <code>UUID</code> | The ID of the task to fetch. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -452,19 +452,19 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TaskStatusResponse](cloro_dev/models/task_status_response.py)</code> -- Successful response with the task status and result if completed.
+**OnSuccess**: <code>[TaskStatusResponse](cloro/models/task_status_response.py)</code> -- Successful response with the task status and result if completed.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetTaskStatusErrorBody](cloro_dev/errors/get_task_status_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetTaskStatusErrorBody](cloro/errors/get_task_status_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 404 | <code>[NotFoundError](cloro_dev/models/not_found_error.py)</code> |
-| 429 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 500 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 401 | <code>[AuthenticationError](cloro/models/authentication_error.py)</code> |
+| 404 | <code>[NotFoundError](cloro/models/not_found_error.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -476,10 +476,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Countries
 
-> Source: [Countries](cloro_dev/apis/countries.py)
+> Source: [Countries](cloro/apis/countries.py)
 
 <details>
-<summary><code>def get_countries(*, model: ModelGetCountriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> list[str]</code></summary>
+<summary><code>def get_countries(*, model: ModelOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> list[str]</code></summary>
 
 <dl>
 <dd>
@@ -503,7 +503,7 @@ Returns a list of all supported ISO 3166-1 alpha-2 country codes. Can be filtere
 
 ```python
 try:
-    response = client.countries.get_countries()
+    response = client.countries.get_countries(model=Model.CHATGPT)
     # TODO: Handle 'response' of type list[str]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCountriesErrorBody
@@ -513,7 +513,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.countries.get_countries()
+    response = await async_client.countries.get_countries(model=Model.CHATGPT)
     # TODO: Handle 'response' of type list[str]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCountriesErrorBody
@@ -529,8 +529,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>model</code> | <code>[ModelGetCountriesOrStr](cloro_dev/models/enums/model_get_countries.py) \| None</code> | Filter countries available for a specific model. Omit to return all supported countries.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>model</code> | <code>[ModelOrStr](cloro/models/enums/model.py) \| None</code> | Filter countries available for a specific model. Omit to return all supported countries.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -542,18 +542,18 @@ except ApiError as e:
 
 **OnSuccess**: <code>list&#91;str&#93;</code> -- List of supported country codes
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetCountriesErrorBody](cloro_dev/errors/get_countries_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetCountriesErrorBody](cloro/errors/get_countries_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 401 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 404 | <code>[NotFoundError](cloro_dev/models/not_found_error.py)</code> |
-| 429 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevCountriesApi](cloro/models/validation_error_cloro_dev_countries_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevCountriesApi](cloro/models/authentication_error_cloro_dev_countries_api.py)</code> |
+| 404 | <code>[NotFoundErrorCloroDevCountriesApi](cloro/models/not_found_error_cloro_dev_countries_api.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -563,9 +563,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 </details>
 
-## CreditsApi
+## Credits
 
-> Source: [CreditsApi](cloro_dev/apis/credits_api.py)
+> Source: [Credits](cloro/apis/credits.py)
 
 <details>
 <summary><code>def get_credits(*, request_options: RequestOptionsOrDict | None = None) -> CreditsResponse</code></summary>
@@ -592,7 +592,7 @@ Read your organization's current credit balance and billing cycle. Lets you obse
 
 ```python
 try:
-    response = client.credits_api.get_credits()
+    response = client.credits.get_credits()
     # TODO: Handle 'response' of type CreditsResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCreditsErrorBody
@@ -602,7 +602,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.credits_api.get_credits()
+    response = await async_client.credits.get_credits()
     # TODO: Handle 'response' of type CreditsResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCreditsErrorBody
@@ -618,7 +618,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -628,18 +628,18 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CreditsResponse](cloro_dev/models/credits_response.py)</code> -- Current credit balance and billing cycle.
+**OnSuccess**: <code>[CreditsResponse](cloro/models/credits_response.py)</code> -- Current credit balance and billing cycle.
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetCreditsErrorBody](cloro_dev/errors/get_credits_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetCreditsErrorBody](cloro/errors/get_credits_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[RateLimitError1](cloro_dev/models/rate_limit_error1.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevCreditsApi](cloro/models/authentication_error_cloro_dev_credits_api.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalError](cloro/models/internal_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -651,7 +651,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Monitor
 
-> Source: [Monitor](cloro_dev/apis/monitor.py)
+> Source: [Monitor](cloro/apis/monitor.py)
 
 <details>
 <summary><code>def get_google_product(body: GoogleProductRequest | GoogleProductRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleProductResponse</code></summary>
@@ -664,7 +664,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Return the product panel that a Google Search or Google AI Mode product opens: merchant offers, description, specifications, reviews, images and related products. Send the `productResultToken` from a Google Search `result.shoppingCards` card or `result.aioverview.inlineProducts` entry, or from a Google AI Mode `result.shoppingCards` or `result.inlineProducts` entry.
+Return the product panel that a Google Search shopping card or a Google AI Mode product opens: merchant offers, description, specifications, reviews, images and related products. Send the `productResultToken` from a Google Search `result.shoppingCards` card, or from a Google AI Mode `result.shoppingCards` or `result.inlineProducts` entry.
 
 Costs 1 credit, plus the 2-credit sync surcharge, and only when the request succeeds. A token expires five minutes after the scrape that issued it. If you send the request async, set a high `priority`, so that the token does not expire in the queue.
 
@@ -708,8 +708,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[GoogleProductRequest](cloro_dev/models/google_product_request.py) \| [GoogleProductRequestDict](cloro_dev/models/google_product_request.py)</code> | The token from a Google Search shopping card |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GoogleProductRequest](cloro/models/google_product_request.py) \| [GoogleProductRequestDict](cloro/models/google_product_request.py)</code> | The token from a Google Search shopping card |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -719,23 +719,23 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleProductResponse](cloro_dev/models/google_product_response.py)</code> -- The product panel for the token
+**OnSuccess**: <code>[GoogleProductResponse](cloro/models/google_product_response.py)</code> -- The product panel for the token
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetGoogleProductErrorBody](cloro_dev/errors/get_google_product_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetGoogleProductErrorBody](cloro/errors/get_google_product_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 404, 410 | <code>[ValidationError](cloro_dev/models/validation_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| 502 | <code>[NotFoundError](cloro_dev/models/not_found_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 404, 410 | <code>[NotFoundError](cloro/models/not_found_error.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| 502 | <code>[ExternalServiceError](cloro/models/external_service_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -746,7 +746,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def monitor_ai_mode(body: V1MonitorAimodeRequest | V1MonitorAimodeRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> AiModeMonitorResponse</code></summary>
+<summary><code>def monitor_ai_mode(body: AiModeMonitorRequestMonitorAiModeAnyOf | AiModeMonitorRequestMonitorAiModeAnyOfDict, *, request_options: RequestOptionsOrDict | None = None) -> AiModeMonitorResponse</code></summary>
 
 <dl>
 <dd>
@@ -770,7 +770,7 @@ Extract structured data from AI Mode about your brand, products, or any topic ac
 
 ```python
 try:
-    response = client.monitor.monitor_ai_mode(V1MonitorAimodeRequest(country={}, gl="some example string"))
+    response = client.monitor.monitor_ai_mode(AiModeMonitorRequest(country=CountryCodeVariantCyaska.AD))
     # TODO: Handle 'response' of type AiModeMonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type MonitorAiModeErrorBody
@@ -780,7 +780,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitor.monitor_ai_mode(V1MonitorAimodeRequest(country={}, gl="some example string"))
+    response = await async_client.monitor.monitor_ai_mode(AiModeMonitorRequest(country=CountryCodeVariantCyaska.AD))
     # TODO: Handle 'response' of type AiModeMonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type MonitorAiModeErrorBody
@@ -796,8 +796,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[V1MonitorAimodeRequest](cloro_dev/models/v1_monitor_aimode_request.py) \| [V1MonitorAimodeRequestDict](cloro_dev/models/v1_monitor_aimode_request.py)</code> | Request parameters for monitoring AI Mode responses |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[AiModeMonitorRequestMonitorAiModeAnyOf](cloro/models/unions/ai_mode_monitor_request_monitor_ai_mode_any_of.py) \| [AiModeMonitorRequestMonitorAiModeAnyOfDict](cloro/models/unions/ai_mode_monitor_request_monitor_ai_mode_any_of.py)</code> | Request parameters for monitoring AI Mode responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -807,119 +807,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AiModeMonitorResponse](cloro_dev/models/ai_mode_monitor_response.py)</code> -- successful AI Mode monitoring response
+**OnSuccess**: <code>[AiModeMonitorResponse](cloro/models/ai_mode_monitor_response.py)</code> -- successful AI Mode monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorAiModeErrorBody](cloro_dev/errors/monitor_ai_mode_error.py)&#93;</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def monitor_bing(body: BingMonitorRequest | BingMonitorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> BingMonitorResponse</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Extract the organic results, the ads and the AI Overview (Bing's AI summary) from a Bing results page (bing.com/search), in the country you select. This is not Bing AI Mode: for the AI answer page at bing.com/copilotsearch, use `POST /v1/monitor/bing/aimode`.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-try:
-    response = client.monitor.monitor_bing(
-        BingMonitorRequest(
-            query="how to remove rust from cast iron",
-            country=CountryCode5.US,
-            include=IncludeBingMonitorRequest(aioverview=True),
-        ),
-    )
-    # TODO: Handle 'response' of type BingMonitorResponse
-except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type MonitorBingErrorBody
-```
-
-**Async**
-
-```python
-try:
-    response = await async_client.monitor.monitor_bing(
-        BingMonitorRequest(
-            query="how to remove rust from cast iron",
-            country=CountryCode5.US,
-            include=IncludeBingMonitorRequest(aioverview=True),
-        ),
-    )
-    # TODO: Handle 'response' of type BingMonitorResponse
-except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type MonitorBingErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[BingMonitorRequest](cloro_dev/models/bing_monitor_request.py) \| [BingMonitorRequestDict](cloro_dev/models/bing_monitor_request.py)</code> | Request parameters for monitoring Bing search results |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**OnSuccess**: <code>[BingMonitorResponse](cloro_dev/models/bing_monitor_response.py)</code> -- successful Bing Search monitoring response
-
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorBingErrorBody](cloro_dev/errors/monitor_bing_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorAiModeErrorBody](cloro/errors/monitor_ai_mode_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -940,7 +842,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Extract the answer, sources, citation pills, places and ads from Bing AI Mode (bing.com/copilotsearch) for a prompt, in the country you select.
+Extract the answer, sources and citation pills from Bing AI Mode (bing.com/copilotsearch) for a prompt, in the country you select.
 
 </dd>
 </dl>
@@ -955,7 +857,7 @@ Extract the answer, sources, citation pills, places and ads from Bing AI Mode (b
 ```python
 try:
     response = client.monitor.monitor_bing_ai_mode(
-        BingAiModeMonitorRequest(prompt="some example string", country=CountryCode6.AD)
+        BingAiModeMonitorRequest(prompt="some example string", country=CountryCodeBingAiModeMonitorRequest.AD)
     )
     # TODO: Handle 'response' of type BingAiModeMonitorResponse
 except ApiError as e:
@@ -967,7 +869,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.monitor.monitor_bing_ai_mode(
-        BingAiModeMonitorRequest(prompt="some example string", country=CountryCode6.AD)
+        BingAiModeMonitorRequest(prompt="some example string", country=CountryCodeBingAiModeMonitorRequest.AD)
     )
     # TODO: Handle 'response' of type BingAiModeMonitorResponse
 except ApiError as e:
@@ -984,8 +886,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[BingAiModeMonitorRequest](cloro_dev/models/bing_ai_mode_monitor_request.py) \| [BingAiModeMonitorRequestDict](cloro_dev/models/bing_ai_mode_monitor_request.py)</code> | Request parameters for monitoring Bing AI Mode responses |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[BingAiModeMonitorRequest](cloro/models/bing_ai_mode_monitor_request.py) \| [BingAiModeMonitorRequestDict](cloro/models/bing_ai_mode_monitor_request.py)</code> | Request parameters for monitoring Bing AI Mode responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -995,21 +897,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BingAiModeMonitorResponse](cloro_dev/models/bing_ai_mode_monitor_response.py)</code> -- successful Bing AI Mode monitoring response
+**OnSuccess**: <code>[BingAiModeMonitorResponse](cloro/models/bing_ai_mode_monitor_response.py)</code> -- successful Bing AI Mode monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorBingAiModeErrorBody](cloro_dev/errors/monitor_bing_ai_mode_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorBingAiModeErrorBody](cloro/errors/monitor_bing_ai_mode_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1045,7 +947,7 @@ Extract structured data from ChatGPT — answer text, cited sources, shopping ca
 ```python
 try:
     response = client.monitor.monitor_chatgpt(
-        ChatGptMonitorRequest(prompt="some example string", country=CountryCode1.AD)
+        ChatGptMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
     # TODO: Handle 'response' of type ChatGptMonitorResponse
 except ApiError as e:
@@ -1057,7 +959,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.monitor.monitor_chatgpt(
-        ChatGptMonitorRequest(prompt="some example string", country=CountryCode1.AD)
+        ChatGptMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
     # TODO: Handle 'response' of type ChatGptMonitorResponse
 except ApiError as e:
@@ -1074,8 +976,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ChatGptMonitorRequest](cloro_dev/models/chat_gpt_monitor_request.py) \| [ChatGptMonitorRequestDict](cloro_dev/models/chat_gpt_monitor_request.py)</code> | Request parameters for monitoring ChatGPT responses |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ChatGptMonitorRequest](cloro/models/chat_gpt_monitor_request.py) \| [ChatGptMonitorRequestDict](cloro/models/chat_gpt_monitor_request.py)</code> | Request parameters for monitoring ChatGPT responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1085,21 +987,111 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ChatGptMonitorResponse](cloro_dev/models/chat_gpt_monitor_response.py)</code> -- successful ChatGPT monitoring response
+**OnSuccess**: <code>[ChatGptMonitorResponse](cloro/models/chat_gpt_monitor_response.py)</code> -- successful ChatGPT monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorChatgptErrorBody](cloro_dev/errors/monitor_chatgpt_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorChatgptErrorBody](cloro/errors/monitor_chatgpt_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def monitor_copilot(body: CopilotMonitorRequest | CopilotMonitorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> CopilotMonitorResponse</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Extract structured data from Microsoft Copilot about your brand, products, or any topic across various regions
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.monitor.monitor_copilot(
+        CopilotMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
+    )
+    # TODO: Handle 'response' of type CopilotMonitorResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type MonitorCopilotErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.monitor.monitor_copilot(
+        CopilotMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
+    )
+    # TODO: Handle 'response' of type CopilotMonitorResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type MonitorCopilotErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[CopilotMonitorRequest](cloro/models/copilot_monitor_request.py) \| [CopilotMonitorRequestDict](cloro/models/copilot_monitor_request.py)</code> | Request parameters for monitoring Copilot responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CopilotMonitorResponse](cloro/models/copilot_monitor_response.py)</code> -- successful Copilot monitoring response
+
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorCopilotErrorBody](cloro/errors/monitor_copilot_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1135,7 +1127,7 @@ Extract structured data from Google Gemini — generated answer text and cited s
 ```python
 try:
     response = client.monitor.monitor_gemini(
-        GeminiMonitorRequest(prompt="some example string", country=CountryCode1.AD)
+        GeminiMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
     # TODO: Handle 'response' of type GeminiMonitorResponse
 except ApiError as e:
@@ -1147,7 +1139,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.monitor.monitor_gemini(
-        GeminiMonitorRequest(prompt="some example string", country=CountryCode1.AD)
+        GeminiMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
     # TODO: Handle 'response' of type GeminiMonitorResponse
 except ApiError as e:
@@ -1164,8 +1156,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[GeminiMonitorRequest](cloro_dev/models/gemini_monitor_request.py) \| [GeminiMonitorRequestDict](cloro_dev/models/gemini_monitor_request.py)</code> | Request parameters for monitoring Gemini responses |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GeminiMonitorRequest](cloro/models/gemini_monitor_request.py) \| [GeminiMonitorRequestDict](cloro/models/gemini_monitor_request.py)</code> | Request parameters for monitoring Gemini responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1175,21 +1167,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GeminiMonitorResponse](cloro_dev/models/gemini_monitor_response.py)</code> -- successful Gemini monitoring response
+**OnSuccess**: <code>[GeminiMonitorResponse](cloro/models/gemini_monitor_response.py)</code> -- successful Gemini monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorGeminiErrorBody](cloro_dev/errors/monitor_gemini_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorGeminiErrorBody](cloro/errors/monitor_gemini_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1200,7 +1192,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def monitor_google(body: V1MonitorGoogleRequest | V1MonitorGoogleRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleMonitorResponse</code></summary>
+<summary><code>def monitor_google(body: GoogleMonitorRequestMonitorGoogleAnyOf | GoogleMonitorRequestMonitorGoogleAnyOfDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleMonitorResponse</code></summary>
 
 <dl>
 <dd>
@@ -1225,9 +1217,7 @@ Extract structured data from Google Search including organic results, People Als
 ```python
 try:
     response = client.monitor.monitor_google(
-        V1MonitorGoogleRequest(
-            query="some example string", url="https://example.com", country={}, gl="some example string"
-        ),
+        GoogleMonitorRequest(query="some example string", country=CountryCodeVariantOdecoj.AD)
     )
     # TODO: Handle 'response' of type GoogleMonitorResponse
 except ApiError as e:
@@ -1239,9 +1229,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.monitor.monitor_google(
-        V1MonitorGoogleRequest(
-            query="some example string", url="https://example.com", country={}, gl="some example string"
-        ),
+        GoogleMonitorRequest(query="some example string", country=CountryCodeVariantOdecoj.AD)
     )
     # TODO: Handle 'response' of type GoogleMonitorResponse
 except ApiError as e:
@@ -1258,8 +1246,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[V1MonitorGoogleRequest](cloro_dev/models/v1_monitor_google_request.py) \| [V1MonitorGoogleRequestDict](cloro_dev/models/v1_monitor_google_request.py)</code> | Request parameters for monitoring Google search results |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GoogleMonitorRequestMonitorGoogleAnyOf](cloro/models/unions/google_monitor_request_monitor_google_any_of.py) \| [GoogleMonitorRequestMonitorGoogleAnyOfDict](cloro/models/unions/google_monitor_request_monitor_google_any_of.py)</code> | Request parameters for monitoring Google search results |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1269,21 +1257,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleMonitorResponse](cloro_dev/models/google_monitor_response.py)</code> -- successful Google monitoring response
+**OnSuccess**: <code>[GoogleMonitorResponse](cloro/models/google_monitor_response.py)</code> -- successful Google monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorGoogleErrorBody](cloro_dev/errors/monitor_google_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorGoogleErrorBody](cloro/errors/monitor_google_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1294,7 +1282,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def monitor_google_news(body: V1MonitorGoogleNewsRequest | V1MonitorGoogleNewsRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleNewsMonitorResponse</code></summary>
+<summary><code>def monitor_google_news(body: GoogleNewsMonitorRequestMonitorGoogleNewsAnyOf | GoogleNewsMonitorRequestMonitorGoogleNewsAnyOfDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleNewsMonitorResponse</code></summary>
 
 <dl>
 <dd>
@@ -1318,7 +1306,9 @@ Extract structured news articles from Google News including titles, links, snipp
 
 ```python
 try:
-    response = client.monitor.monitor_google_news(V1MonitorGoogleNewsRequest(country={}, gl="some example string"))
+    response = client.monitor.monitor_google_news(
+        GoogleNewsMonitorRequest(country=CountryCodeGoogleNewsMonitorRequest.AD)
+    )
     # TODO: Handle 'response' of type GoogleNewsMonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type MonitorGoogleNewsErrorBody
@@ -1329,7 +1319,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.monitor.monitor_google_news(
-        V1MonitorGoogleNewsRequest(country={}, gl="some example string")
+        GoogleNewsMonitorRequest(country=CountryCodeGoogleNewsMonitorRequest.AD)
     )
     # TODO: Handle 'response' of type GoogleNewsMonitorResponse
 except ApiError as e:
@@ -1346,8 +1336,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[V1MonitorGoogleNewsRequest](cloro_dev/models/v1_monitor_google_news_request.py) \| [V1MonitorGoogleNewsRequestDict](cloro_dev/models/v1_monitor_google_news_request.py)</code> | Request parameters for monitoring Google News results |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GoogleNewsMonitorRequestMonitorGoogleNewsAnyOf](cloro/models/unions/google_news_monitor_request_monitor_google_news_any_of.py) \| [GoogleNewsMonitorRequestMonitorGoogleNewsAnyOfDict](cloro/models/unions/google_news_monitor_request_monitor_google_news_any_of.py)</code> | Request parameters for monitoring Google News results |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1357,21 +1347,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleNewsMonitorResponse](cloro_dev/models/google_news_monitor_response.py)</code> -- successful Google News monitoring response
+**OnSuccess**: <code>[GoogleNewsMonitorResponse](cloro/models/google_news_monitor_response.py)</code> -- successful Google News monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorGoogleNewsErrorBody](cloro_dev/errors/monitor_google_news_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorGoogleNewsErrorBody](cloro/errors/monitor_google_news_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1382,7 +1372,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def monitor_meta_ai(body: MetaAiMonitorRequest | MetaAiMonitorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> MetaAiMonitorResponse</code></summary>
+<summary><code>def monitor_grok(body: GrokMonitorRequest | GrokMonitorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> GrokMonitorResponse</code></summary>
 
 <dl>
 <dd>
@@ -1392,7 +1382,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Extract the answer, sources and citation pills from Meta AI (meta.ai, logged out) for a prompt, in the country you select.
+Extract structured data from Grok — answer text and cited sources, including X/Twitter references — for any prompt across supported regions
 
 </dd>
 </dl>
@@ -1406,24 +1396,24 @@ Extract the answer, sources and citation pills from Meta AI (meta.ai, logged out
 
 ```python
 try:
-    response = client.monitor.monitor_meta_ai(
-        MetaAiMonitorRequest(prompt="some example string", country=CountryCode7.AD)
+    response = client.monitor.monitor_grok(
+        GrokMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
-    # TODO: Handle 'response' of type MetaAiMonitorResponse
+    # TODO: Handle 'response' of type GrokMonitorResponse
 except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type MonitorMetaAiErrorBody
+    ...  # TODO: Handle 'e.error' of type MonitorGrokErrorBody
 ```
 
 **Async**
 
 ```python
 try:
-    response = await async_client.monitor.monitor_meta_ai(
-        MetaAiMonitorRequest(prompt="some example string", country=CountryCode7.AD)
+    response = await async_client.monitor.monitor_grok(
+        GrokMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
     )
-    # TODO: Handle 'response' of type MetaAiMonitorResponse
+    # TODO: Handle 'response' of type GrokMonitorResponse
 except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type MonitorMetaAiErrorBody
+    ...  # TODO: Handle 'e.error' of type MonitorGrokErrorBody
 ```
 
 </dd>
@@ -1436,8 +1426,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[MetaAiMonitorRequest](cloro_dev/models/meta_ai_monitor_request.py) \| [MetaAiMonitorRequestDict](cloro_dev/models/meta_ai_monitor_request.py)</code> | Request parameters for monitoring Meta AI responses |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GrokMonitorRequest](cloro/models/grok_monitor_request.py) \| [GrokMonitorRequestDict](cloro/models/grok_monitor_request.py)</code> | Request parameters for monitoring Grok responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1447,21 +1437,21 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MetaAiMonitorResponse](cloro_dev/models/meta_ai_monitor_response.py)</code> -- successful Meta AI monitoring response
+**OnSuccess**: <code>[GrokMonitorResponse](cloro/models/grok_monitor_response.py)</code> -- successful Grok monitoring response
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[MonitorMetaAiErrorBody](cloro_dev/errors/monitor_meta_ai_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorGrokErrorBody](cloro/errors/monitor_grok_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[ConcurrentLimitError](cloro_dev/models/concurrent_limit_error.py)</code> |
-| 499 | <code>[CanceledError](cloro_dev/models/canceled_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1472,7 +1462,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def resolve_google_goto(body: V1MonitorGoogleGotoRequest | V1MonitorGoogleGotoRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> Webhook</code></summary>
+<summary><code>def monitor_perplexity(body: PerplexityMonitorRequest | PerplexityMonitorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> PerplexityMonitorResponse</code></summary>
 
 <dl>
 <dd>
@@ -1482,9 +1472,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Resolve one Google redirect link to its destination URL. Send the `redirectLink` that ships beside a link on a [Google Search](/api-reference/endpoint/monitor-google), [Google News](/api-reference/endpoint/monitor-google-news), or [AI Mode](/api-reference/endpoint/monitor-aimode) response, and the response gives you the URL it points to.
-
-Costs 0 credits for paying customers (an active subscription or bought credits), with no sync surcharge. Each request resolves one link. If the link does not resolve, the call returns `502`, and you can retry it later.
+Extract structured data from Perplexity AI about your brand, products, or any topic across various regions
 
 </dd>
 </dl>
@@ -1498,8 +1486,100 @@ Costs 0 credits for paying customers (an active subscription or bought credits),
 
 ```python
 try:
-    response = client.monitor.resolve_google_goto(V1MonitorGoogleGotoRequest(url="https://example.com"))
-    # TODO: Handle 'response' of type Webhook
+    response = client.monitor.monitor_perplexity(
+        PerplexityMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
+    )
+    # TODO: Handle 'response' of type PerplexityMonitorResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type MonitorPerplexityErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.monitor.monitor_perplexity(
+        PerplexityMonitorRequest(prompt="some example string", country=CountryCodeVariantCyaska.AD)
+    )
+    # TODO: Handle 'response' of type PerplexityMonitorResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type MonitorPerplexityErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[PerplexityMonitorRequest](cloro/models/perplexity_monitor_request.py) \| [PerplexityMonitorRequestDict](cloro/models/perplexity_monitor_request.py)</code> | Request parameters for monitoring Perplexity responses |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[PerplexityMonitorResponse](cloro/models/perplexity_monitor_response.py)</code> -- successful Perplexity monitoring response
+
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[MonitorPerplexityErrorBody](cloro/errors/monitor_perplexity_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 403 | <code>[ForbiddenErrorCloroDevMonitorApi](cloro/models/forbidden_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[ConcurrentLimitError](cloro/models/concurrent_limit_error.py)</code> |
+| 499 | <code>[CanceledError](cloro/models/canceled_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def resolve_google_goto(body: GoogleGotoRequest | GoogleGotoRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> GoogleGotoResponse</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Resolve one Google redirect link to its destination URL. Send the `redirectLink` that ships beside every resolved link on a Google Search, Google News, or AI Mode response, and the response gives you the URL it points to.
+
+Charges no credits, does not use a concurrency slot, and counts against the per-second rate limit like any other call. Each request resolves one link, and Google gets at most 10 seconds to answer.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.monitor.resolve_google_goto(GoogleGotoRequest(url="https://example.com"))
+    # TODO: Handle 'response' of type GoogleGotoResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResolveGoogleGotoErrorBody
 ```
@@ -1508,8 +1588,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitor.resolve_google_goto(V1MonitorGoogleGotoRequest(url="https://example.com"))
-    # TODO: Handle 'response' of type Webhook
+    response = await async_client.monitor.resolve_google_goto(GoogleGotoRequest(url="https://example.com"))
+    # TODO: Handle 'response' of type GoogleGotoResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResolveGoogleGotoErrorBody
 ```
@@ -1524,8 +1604,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[V1MonitorGoogleGotoRequest](cloro_dev/models/v1_monitor_google_goto_request.py) \| [V1MonitorGoogleGotoRequestDict](cloro_dev/models/v1_monitor_google_goto_request.py)</code> | The Google redirect link to resolve |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GoogleGotoRequest](cloro/models/google_goto_request.py) \| [GoogleGotoRequestDict](cloro/models/google_goto_request.py)</code> | The Google redirect link to resolve |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1535,21 +1615,20 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Webhook](cloro_dev/models/webhook.py)</code> -- The destination the redirect link points to
+**OnSuccess**: <code>[GoogleGotoResponse](cloro/models/google_goto_response.py)</code> -- The destination the redirect link points to
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[ResolveGoogleGotoErrorBody](cloro_dev/errors/resolve_google_goto_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[ResolveGoogleGotoErrorBody](cloro/errors/resolve_google_goto_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[RateLimitError](cloro_dev/models/rate_limit_error.py)</code> |
-| 401 | <code>[ForbiddenError](cloro_dev/models/forbidden_error.py)</code> |
-| 403 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[RateLimitError1](cloro_dev/models/rate_limit_error1.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| 502 | <code>[NotFoundError](cloro_dev/models/not_found_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevMonitorApi](cloro/models/validation_error_cloro_dev_monitor_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevMonitorApi](cloro/models/authentication_error_cloro_dev_monitor_api.py)</code> |
+| 429 | <code>[RateLimitErrorCloroDevMonitorApi](cloro/models/rate_limit_error_cloro_dev_monitor_api.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| 502 | <code>[ExternalServiceError](cloro/models/external_service_error.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1561,7 +1640,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## States
 
-> Source: [States](cloro_dev/apis/states.py)
+> Source: [States](cloro/apis/states.py)
 
 <details>
 <summary><code>def get_states(country: str, *, request_options: RequestOptionsOrDict | None = None) -> list[V1StatesResponse]</code></summary>
@@ -1615,7 +1694,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>country</code> | <code>str</code> | ISO 3166-1 alpha-2 country code. Only "US" returns results. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro_dev/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cloro/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1625,19 +1704,19 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[V1StatesResponse](cloro_dev/models/v1_states_response.py)&#93;</code> -- List of supported states
+**OnSuccess**: <code>list&#91;[V1StatesResponse](cloro/models/v1_states_response.py)&#93;</code> -- List of supported states
 
-**OnError**: <code>[ApiError](cloro_dev/core/exceptions.py)&#91;[GetStatesErrorBody](cloro_dev/errors/get_states_error.py)&#93;</code>
+**OnError**: <code>[ApiError](cloro/core/exceptions.py)&#91;[GetStatesErrorBody](cloro/errors/get_states_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ValidationError](cloro_dev/models/validation_error.py)</code> |
-| 401 | <code>[InternalError](cloro_dev/models/internal_error.py)</code> |
-| 429 | <code>[AuthenticationError](cloro_dev/models/authentication_error.py)</code> |
-| 500 | <code>[IdempotencyConflictError](cloro_dev/models/idempotency_conflict_error.py)</code> |
-| anything unmapped | <code>[RawError](cloro_dev/core/results.py)</code> |
+| 400 | <code>[ValidationErrorCloroDevCountriesApi](cloro/models/validation_error_cloro_dev_countries_api.py)</code> |
+| 401 | <code>[AuthenticationErrorCloroDevCountriesApi](cloro/models/authentication_error_cloro_dev_countries_api.py)</code> |
+| 429 | <code>[RateLimitError](cloro/models/rate_limit_error.py)</code> |
+| 500 | <code>[InternalErrorCloroDevCountriesApi](cloro/models/internal_error_cloro_dev_countries_api.py)</code> |
+| anything unmapped | <code>[RawError](cloro/core/results.py)</code> |
 
 </dd>
 </dl>

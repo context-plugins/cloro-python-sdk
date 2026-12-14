@@ -2,7 +2,7 @@
 
 # AsyncApi2 — operations
 
-Accessor: `client.async_api2` · Source: `cloro_dev/apis/async_api2.py` · 5 operations
+Accessor: `client.async_api2` · Source: `cloro/apis/async_api2.py` · 5 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -18,11 +18,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ClearQueueResponse` | `cloro_dev/models/clear_queue_response.py` |
-| `ClearAsyncQueueErrorBody` | `cloro_dev/errors/clear_async_queue_error.py` |
-| `AuthenticationError` | `cloro_dev/models/authentication_error.py` |
-| `RateLimitError` | `cloro_dev/models/rate_limit_error.py` |
-| `InternalError` | `cloro_dev/models/internal_error.py` |
+| `ClearQueueResponse` | `cloro/models/clear_queue_response.py` |
+| `ClearAsyncQueueErrorBody` | `cloro/errors/clear_async_queue_error.py` |
+| `AuthenticationError` | `cloro/models/authentication_error.py` |
+| `RateLimitError` | `cloro/models/rate_limit_error.py` |
+| `InternalError` | `cloro/models/internal_error.py` |
 
 ### client.async_api2.create_async_task
 
@@ -38,16 +38,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `BatchTaskRequest` | `cloro_dev/models/batch_task_request.py` |
-| `BatchTaskRequestDict` | `cloro_dev/models/batch_task_request.py` |
-| `AsyncTaskCreateResponse` | `cloro_dev/models/async_task_create_response.py` |
-| `CreateAsyncTaskErrorBody` | `cloro_dev/errors/create_async_task_error.py` |
-| `ValidationError` | `cloro_dev/models/validation_error.py` |
-| `AuthenticationError` | `cloro_dev/models/authentication_error.py` |
-| `ForbiddenError` | `cloro_dev/models/forbidden_error.py` |
-| `IdempotencyConflictError` | `cloro_dev/models/idempotency_conflict_error.py` |
-| `QueueLimitError` | `cloro_dev/models/queue_limit_error.py` |
-| `InternalError` | `cloro_dev/models/internal_error.py` |
+| `BatchTaskRequest` | `cloro/models/batch_task_request.py` |
+| `BatchTaskRequestDict` | `cloro/models/batch_task_request.py` |
+| `AsyncTaskCreateResponse` | `cloro/models/async_task_create_response.py` |
+| `CreateAsyncTaskErrorBody` | `cloro/errors/create_async_task_error.py` |
+| `ValidationError` | `cloro/models/validation_error.py` |
+| `AuthenticationError` | `cloro/models/authentication_error.py` |
+| `ForbiddenError` | `cloro/models/forbidden_error.py` |
+| `IdempotencyConflictError` | `cloro/models/idempotency_conflict_error.py` |
+| `QueueLimitError` | `cloro/models/queue_limit_error.py` |
+| `InternalError` | `cloro/models/internal_error.py` |
 
 ### client.async_api2.create_batch_async_tasks
 
@@ -63,14 +63,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `BatchTaskRequest` | `cloro_dev/models/batch_task_request.py` |
-| `BatchTaskRequestDict` | `cloro_dev/models/batch_task_request.py` |
-| `BatchTaskResponse` | `cloro_dev/models/batch_task_response.py` |
-| `CreateBatchAsyncTasksErrorBody` | `cloro_dev/errors/create_batch_async_tasks_error.py` |
-| `ValidationError` | `cloro_dev/models/validation_error.py` |
-| `AuthenticationError` | `cloro_dev/models/authentication_error.py` |
-| `QueueLimitError` | `cloro_dev/models/queue_limit_error.py` |
-| `InternalError` | `cloro_dev/models/internal_error.py` |
+| `BatchTaskRequest` | `cloro/models/batch_task_request.py` |
+| `BatchTaskRequestDict` | `cloro/models/batch_task_request.py` |
+| `BatchTaskResponse` | `cloro/models/batch_task_response.py` |
+| `CreateBatchAsyncTasksErrorBody` | `cloro/errors/create_batch_async_tasks_error.py` |
+| `ValidationError` | `cloro/models/validation_error.py` |
+| `AuthenticationError` | `cloro/models/authentication_error.py` |
+| `QueueLimitError` | `cloro/models/queue_limit_error.py` |
+| `InternalError` | `cloro/models/internal_error.py` |
 
 ### client.async_api2.get_async_status
 
@@ -84,11 +84,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AsyncStatusResponse` | `cloro_dev/models/async_status_response.py` |
-| `GetAsyncStatusErrorBody` | `cloro_dev/errors/get_async_status_error.py` |
-| `AuthenticationError` | `cloro_dev/models/authentication_error.py` |
-| `RateLimitError` | `cloro_dev/models/rate_limit_error.py` |
-| `InternalError` | `cloro_dev/models/internal_error.py` |
+| `AsyncStatusResponse` | `cloro/models/async_status_response.py` |
+| `GetAsyncStatusErrorBody` | `cloro/errors/get_async_status_error.py` |
+| `AuthenticationError` | `cloro/models/authentication_error.py` |
+| `RateLimitError` | `cloro/models/rate_limit_error.py` |
+| `InternalError` | `cloro/models/internal_error.py` |
 
 ### client.async_api2.get_task_status
 
@@ -104,10 +104,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `TaskStatusResponse` | `cloro_dev/models/task_status_response.py` |
-| `GetTaskStatusErrorBody` | `cloro_dev/errors/get_task_status_error.py` |
-| `AuthenticationError` | `cloro_dev/models/authentication_error.py` |
-| `NotFoundError` | `cloro_dev/models/not_found_error.py` |
-| `RateLimitError` | `cloro_dev/models/rate_limit_error.py` |
-| `InternalError` | `cloro_dev/models/internal_error.py` |
+| `TaskStatusResponse` | `cloro/models/task_status_response.py` |
+| `GetTaskStatusErrorBody` | `cloro/errors/get_task_status_error.py` |
+| `AuthenticationError` | `cloro/models/authentication_error.py` |
+| `NotFoundError` | `cloro/models/not_found_error.py` |
+| `RateLimitError` | `cloro/models/rate_limit_error.py` |
+| `InternalError` | `cloro/models/internal_error.py` |
 

@@ -1,21 +1,21 @@
-# Cloro Dev SDK
+# Cloro SDK
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url] [![Python 3.10+][python-badge]][python-url]
 
-The Cloro Dev SDK for Python provides access to the Cloro Dev REST APIs from Python applications.
+The Cloro SDK for Python provides access to the Cloro REST APIs from Python applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated
 > **[SDK map](sdk-map.md)** -- a lookup index of the SDK's entire Python surface. Consult it before
 > scanning the source tree; details under [SDK map](#sdk-map).
 
-Operations tagged Async from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Countries from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Credits from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Monitor from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged States from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition.
+Operations tagged Async across 3 of this provider's published API definitions: cloro-dev-openapi.json, cloro-dev-openapi_2.json, cloro-dev-openapi.yml. Each path carries the servers of the definition it was published in.
 
 ---
 
 ## Installation
 
-Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../cloro-dev` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
+Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../cloro` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
 
 ```bash
 pip install <path-to-sdk>
@@ -35,36 +35,36 @@ poetry add <path-to-sdk>
 
 ### Synchronous client
 
-Construct `CloroDevClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
+Construct `CloroClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
 
 ```python
-from cloro_dev import CloroDevClient
+from cloro import CloroClient
 
-client = CloroDevClient(bearer_auth="YOUR_BEARER_TOKEN")
+client = CloroClient(bearer_auth="YOUR_BEARER_TOKEN")
 
 # TODO: call endpoints here -- see api-reference.md
 
 client.close()
 ```
 
-Alternatively, scope it -- `with CloroDevClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
+Alternatively, scope it -- `with CloroClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
 
-`Client` is exported as an alias of `CloroDevClient`, so `from cloro_dev import Client` also works.
+`Client` is exported as an alias of `CloroClient`, so `from cloro import Client` also works.
 
 The SDK accepts every model-typed input in two interchangeable spellings, both type-checked: the typed model, or a plain dict with the same keys -- the `OrDict` and `Model | ModelDict` unions in the [SDK map](sdk-map.md). Pick whichever suits the call site: the dict form needs no import, while the model form adds a keyword-checked constructor and editor completion.
 
 ### Asynchronous client
 
-`AsyncCloroDevClient` mirrors `CloroDevClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
+`AsyncCloroClient` mirrors `CloroClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
 
 ```python
 from asyncio import run
 
-from cloro_dev import AsyncCloroDevClient
+from cloro import AsyncCloroClient
 
 
 async def main() -> None:
-    client = AsyncCloroDevClient(bearer_auth="YOUR_BEARER_TOKEN")
+    client = AsyncCloroClient(bearer_auth="YOUR_BEARER_TOKEN")
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
 
@@ -72,7 +72,7 @@ async def main() -> None:
 run(main())
 ```
 
-Alternatively, scope it -- `async with AsyncCloroDevClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
+Alternatively, scope it -- `async with AsyncCloroClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
 
 `AsyncClient` is the exported alias. Each client accepts **only** its own transport argument; passing the other's is a `TypeError` at runtime and an error under mypy.
 
@@ -87,15 +87,15 @@ Two generated references cover the SDK; each answers a different question:
 | **[API Reference](api-reference.md)** | Usage guidance for a single **parsed** operation: `client.<group>.<operation>(...)` returns the typed payload and raises `ApiError` on any non-2xx, with `.error` the typed error body, or `RawError` for a status the operation does not document. |
 | **[Raw API Reference](raw-api-reference.md)** | The same for the **raw** variant: `client.<group>.with_raw_response.<operation>(...)` returns `ApiResult[T, E]` and never raises for an API error. |
 
-Both API references carry every one of the 18 operations, with a sync and an async sample and a parameter table each.
+Both API references carry every one of the 19 operations, with a sync and an async sample and a parameter table each.
 
 ## Authentication
 
 Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
 
-- **A function instead of a value.** `bearer_auth` also takes a function, called on every request. On `AsyncCloroDevClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A function instead of a value.** `bearer_auth` also takes a function, called on every request. On `AsyncCloroClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
 - **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
-- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `CLORO_DEV_BEARER_AUTH`. A blank variable counts as unset, and a value passed in code always wins.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `CLORO_BEARER_AUTH`. A blank variable counts as unset, and a value passed in code always wins.
 
 ## SDK map
 
@@ -108,7 +108,7 @@ Consult the map before scanning or grepping the source: it answers call-level co
 Everything the SDK raises for a call derives from `SdkError`, which names the call as `method` and `url` (the path, never the query); the underlying exception is `__cause__`. No message carries a response body. The raw variant (`.with_raw_response`) returns an error status as a `Failure` instead of raising `ApiError`; the rest of the family raises in both modes.
 
 ```python
-from cloro_dev.core import ApiError, SdkConnectionError, SdkError
+from cloro.core import ApiError, SdkConnectionError, SdkError
 
 try:
     response = client.async_api2.clear_async_queue()
@@ -139,24 +139,24 @@ Your own cancellation is never wrapped, and a value the SDK refuses before sendi
 
 ## Logging
 
-The SDK logs every HTTP exchange through Python's standard `logging` module, under the `cloro_dev` logger, and configures nothing itself: with no logging set up, nothing is printed unless `CLORO_DEV_LOG` is set. Turn it on as for any library:
+The SDK logs every HTTP exchange through Python's standard `logging` module, under the `cloro` logger, and configures nothing itself: with no logging set up, nothing is printed unless `CLORO_LOG` is set. Turn it on as for any library:
 
 ```python
 import logging
 
 logging.basicConfig()  # your application's handler; the root stays at WARNING
-logging.getLogger("cloro_dev").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
+logging.getLogger("cloro").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
 ```
 
-Or set one environment variable before the process starts, for a run you cannot edit: `CLORO_DEV_LOG=info` writes the request and response lines, `CLORO_DEV_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
+Or set one environment variable before the process starts, for a run you cannot edit: `CLORO_LOG=info` writes the request and response lines, `CLORO_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
 
-Choose the detail with `logging_options`, a `LoggingOptions` from `cloro_dev.core`:
+Choose the detail with `logging_options`, a `LoggingOptions` from `cloro.core`:
 
 ```python
-from cloro_dev import CloroDevClient
-from cloro_dev.core import LoggingOptions
+from cloro import CloroClient
+from cloro.core import LoggingOptions
 
-client = CloroDevClient(
+client = CloroClient(
     logging_options=LoggingOptions(log_request_headers=True, log_response_headers=True, log_request_body=True)
 )
 ```
@@ -183,8 +183,8 @@ A hook is your code run on every attempt of every request. `before_request` gets
 ```python
 from dataclasses import replace
 
-from cloro_dev import CloroDevClient
-from cloro_dev.core import HookContext, HttpRequest, HttpResponse, SdkHook
+from cloro import CloroClient
+from cloro.core import HookContext, HttpRequest, HttpResponse, SdkHook
 
 
 # new_traceparent() and record() stand for your own tracer and metrics sink.
@@ -197,7 +197,7 @@ class Tracing(SdkHook):
         return response
 
 
-client = CloroDevClient(hooks=[Tracing()])
+client = CloroClient(hooks=[Tracing()])
 
 
 # Or plain functions, with nothing to subclass:
@@ -210,7 +210,7 @@ def print_status(response: HttpResponse, context: HookContext) -> HttpResponse:
     return response
 
 
-client = CloroDevClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
+client = CloroClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
 ```
 
 A single call adds its own the same way, `request_options={"hooks": {"on_request": [add_tenant]}}` or `{"hooks": [Tracing()]}`: they run after the client's, never instead of them.
@@ -219,18 +219,18 @@ A single call adds its own the same way, `request_options={"hooks": {"on_request
 
 **When they run.** On every attempt, retries included, after authentication: the client's hooks, then the call's.
 
-**On `AsyncCloroDevClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
+**On `AsyncCloroClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
 
 **Changing the response.** The retry decision and the result read the response the last hook returns; the log line shows what the server sent. A hook that reads the body must return a response that still carries it, and one that returns a different response must close the original or keep it inside.
 
 ## Best Practices
 
 > [!TIP]
-> Use a **single `CloroDevClient` instance** for the lifetime of your application and reuse it across
+> Use a **single `CloroClient` instance** for the lifetime of your application and reuse it across
 > all requests. Each instance owns its own connection pool, so an instance per request forfeits
 > connection reuse and leaks pools that are never closed.
 
-Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with CloroDevClient() as client:` / `async with AsyncCloroDevClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
+Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with CloroClient() as client:` / `async with AsyncCloroClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
 
 **Retries are on by default**: a failed idempotent request — a retryable status or no response at all — is sent again up to three times before the call gives up. Pass `retry_options=0` to turn it off, for instance in a test that stubs an error response; the policy and its defaults are under **Retries** in the SDK map.
 
